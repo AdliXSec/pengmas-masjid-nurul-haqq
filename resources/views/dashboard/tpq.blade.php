@@ -10,6 +10,7 @@
 
     $sections = [
         'teks' => 'Teks & informasi',
+        'visi-misi' => 'Visi & Misi',
         'jadwal' => 'Jadwal kelas',
         'program' => 'Program unggulan',
         'pertanyaan' => 'Pertanyaan umum',
@@ -71,6 +72,16 @@
                     <x-dashboard.field bag="tpq" name="hero_description" label="Deskripsi singkat" type="textarea" rows="3" :value="$tpq?->hero_description" />
                     <x-dashboard.field bag="tpq" name="summary" label="Ringkasan program" type="textarea" rows="2" :value="$tpq?->summary"
                         hint="Tampil di bagian Program TPQ di Beranda." />
+                </fieldset>
+
+                <fieldset id="visi-misi" class="dash-fieldset">
+                    <legend>Visi &amp; Misi TPQ</legend>
+                    <x-dashboard.field bag="tpq" name="vision" label="Visi TPQ" type="textarea" rows="3" :value="$tpq?->vision"
+                        placeholder="Contoh: Membentuk Generasi Berkarakter Qur'ani"
+                        hint="Tulis visi utama TPQ. Kosongkan jika belum ingin ditampilkan." />
+                    <x-dashboard.field bag="tpq" name="mission" label="Misi TPQ" type="textarea" rows="5" :value="$tpq?->mission"
+                        placeholder="Tulis 1 poin misi di setiap baris&#10;Contoh:&#10;Mendidik santri agar bisa membaca Al-Qur'an dengan Tartil"
+                        hint="Tulis 1 poin misi per baris (tekan Enter untuk poin baru). Nomor urut 1, 2, 3 akan muncul otomatis di halaman." />
                 </fieldset>
 
                 <fieldset class="dash-fieldset">

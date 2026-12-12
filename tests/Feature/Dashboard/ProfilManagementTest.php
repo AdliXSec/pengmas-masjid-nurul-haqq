@@ -52,6 +52,8 @@ test('page text can be saved, creating the row when missing', function () {
             'hero_description' => 'Deskripsi baru',
             'intro_title' => 'Pengantar baru',
             'intro_description' => 'Isi pengantar baru',
+            'vision' => 'Visi baru masjid',
+            'mission' => "Misi pertama\nMisi kedua",
             'history_title' => '',
             'history_content' => 'Sejarah baru',
         ])
@@ -62,6 +64,8 @@ test('page text can be saved, creating the row when missing', function () {
 
     expect($about->hero_title)->toBe('Judul baru')
         ->and($about->intro_description)->toBe('Isi pengantar baru')
+        ->and($about->vision)->toBe('Visi baru masjid')
+        ->and($about->missionItems())->toBe(['Misi pertama', 'Misi kedua'])
         ->and($about->history_title)->toBe('Sejarah')
         ->and($about->history_content)->toBe('Sejarah baru');
 

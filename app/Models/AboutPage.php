@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\HasSingleRow;
+use App\Models\Concerns\HasVisionMission;
 use Database\Factories\AboutPageFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -11,7 +12,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class AboutPage extends Model
 {
     /** @use HasFactory<AboutPageFactory> */
-    use HasFactory, HasSingleRow;
+    use HasFactory, HasSingleRow, HasVisionMission;
 
     /**
      * @var list<string>
@@ -23,6 +24,8 @@ class AboutPage extends Model
         'hero_badge',
         'intro_title',
         'intro_description',
+        'vision',
+        'mission',
         'history_title',
         'history_content',
     ];

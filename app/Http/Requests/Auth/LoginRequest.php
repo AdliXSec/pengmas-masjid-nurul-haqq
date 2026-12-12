@@ -45,6 +45,14 @@ class LoginRequest extends FormRequest
         ];
     }
 
+    private const MAX_ATTEMPTS_PER_IP = 5;
+
+    private const DECAY_SECONDS_PER_IP = 300;
+
+    private const MAX_ATTEMPTS_PER_ACCOUNT = 15;
+
+    private const DECAY_SECONDS_PER_ACCOUNT = 900;
+
     /**
      * Attempt to authenticate the request's credentials.
      *
@@ -55,7 +63,8 @@ class LoginRequest extends FormRequest
         $this->ensureIsNotRateLimited();
 
         if (! Auth::attempt($this->only('email', 'password'), $this->boolean('remember'))) {
-            RateLimiter::hit($this->throttleKey());
+            RateLimiter::hit($this->throttleKey(), self::DECAY_SECONDS_PER_IP);
+            RateLimiter::hit($this->accountThrottleKey(), self::DECAY_SECONDS_PER_ACCOUNT);
 
             throw ValidationException::withMessages([
                 'email' => 'Email atau password salah. Periksa kembali lalu coba lagi.',
@@ -63,6 +72,7 @@ class LoginRequest extends FormRequest
         }
 
         RateLimiter::clear($this->throttleKey());
+        RateLimiter::clear($this->accountThrottleKey());
     }
 
     /**
@@ -72,24 +82,40 @@ class LoginRequest extends FormRequest
      */
     public function ensureIsNotRateLimited(): void
     {
-        if (! RateLimiter::tooManyAttempts($this->throttleKey(), 5)) {
+        $lockedKey = null;
+
+        if (RateLimiter::tooManyAttempts($this->throttleKey(), self::MAX_ATTEMPTS_PER_IP)) {
+            $lockedKey = $this->throttleKey();
+        } elseif (RateLimiter::tooManyAttempts($this->accountThrottleKey(), self::MAX_ATTEMPTS_PER_ACCOUNT)) {
+            $lockedKey = $this->accountThrottleKey();
+        }
+
+        if ($lockedKey === null) {
             return;
         }
 
         event(new Lockout($this));
 
-        $seconds = RateLimiter::availableIn($this->throttleKey());
+        $seconds = RateLimiter::availableIn($lockedKey);
 
         throw ValidationException::withMessages([
-            'email' => 'Terlalu banyak percobaan masuk. Coba lagi dalam '.ceil($seconds / 60).' menit.',
+            'email' => 'Terlalu banyak percobaan masuk. Coba lagi dalam '.max(1, (int) ceil($seconds / 60)).' menit.',
         ]);
     }
 
     /**
-     * Get the rate limiting throttle key for the request.
+     * Get the rate limiting throttle key for the request (per email + IP).
      */
     public function throttleKey(): string
     {
         return Str::transliterate(Str::lower($this->string('email')).'|'.$this->ip());
+    }
+
+    /**
+     * Get the account-wide throttle key (melindungi dari brute force terdistribusi multi-IP).
+     */
+    public function accountThrottleKey(): string
+    {
+        return 'account|'.Str::transliterate(Str::lower($this->string('email')));
     }
 }

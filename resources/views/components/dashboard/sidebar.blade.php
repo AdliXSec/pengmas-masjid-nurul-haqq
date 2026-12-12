@@ -1,12 +1,15 @@
 <aside class="dashboard-sidebar" aria-label="Navigasi dashboard" x-bind:class="{ 'is-open': sidebarOpen }">
-    <a class="dashboard-brand" href="{{ route('home') }}">
-        <img src="{{ asset('images/icons/icon-512.png') }}" width="54" height="54" alt="logo nurul haqq"
-            class="object-contain">
-        <span class="dashboard-brand-copy">
-            <span>MASJID</span>
-            <strong>Nurul Haqq</strong>
-        </span>
-    </a>
+    <div class="dashboard-sidebar-top">
+        <a class="dashboard-brand" href="{{ route('home') }}">
+            <img src="{{ asset('images/icons/icon-512.png') }}" width="54" height="54" alt="logo nurul haqq"
+                class="object-contain">
+            <span class="dashboard-brand-copy">
+                <span>MASJID</span>
+                <strong>Nurul Haqq</strong>
+            </span>
+        </a>
+        <button class="dashboard-sidebar-close" type="button" aria-label="Tutup menu navigasi" @click="sidebarOpen = false">&times;</button>
+    </div>
 
     <p class="dashboard-sidebar-label">Kelola situs</p>
 
@@ -19,7 +22,7 @@
         <x-dashboard.nav-item label="ZISWAF" icon="heart" :href="route('dashboard.ziswaf')" :active="request()->routeIs('dashboard.ziswaf*')" />
         <x-dashboard.nav-item label="Galeri & Media" icon="image" :href="route('dashboard.galeri')" :active="request()->routeIs('dashboard.galeri*')" />
         <x-dashboard.nav-item label="Kontak" icon="phone" :href="route('dashboard.kontak')" :active="request()->routeIs('dashboard.kontak*')" />
-        <x-dashboard.nav-item label="Tampilan Smart TV" icon="display" :href="route('tv.display')" />
+        {{-- <x-dashboard.nav-item label="Tampilan Smart TV" icon="display" :href="route('tv.display')" /> --}}
     </nav>
 
     <p class="dashboard-sidebar-label">Pengaturan</p>

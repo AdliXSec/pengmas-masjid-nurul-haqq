@@ -32,20 +32,22 @@
 
     <div class="site-container footer-inner">
         <div class="footer-about">
-            <a class="brand brand-inverted" href="{{ route('home') }}">
-                <span class="footer-brand-logos" aria-hidden="true">
-                    <span class="brand-mark">
-                        <img src="{{ asset('images/icons/icon-512.png') }}" alt="logo masjid">
+            <div class="footer-brand-row">
+                <a class="footer-brand-card footer-brand-mosque" href="{{ route('home') }}"
+                    aria-label="Masjid Nurul Haqq, beranda">
+                    <img class="footer-mosque-logo" src="{{ asset('images/icons/icon-512.png') }}"
+                        alt="Logo Masjid Nurul Haqq" width="56" height="56">
+                    <span class="footer-mosque-copy">
+                        <span>MASJID</span>
+                        <strong>Nurul Haqq</strong>
                     </span>
-                </span>
-            </a>
-            <a class="brand brand-inverted ms-3" href="https://surabaya.telkomuniversity.ac.id/">
-                <span class="footer-brand-logos" aria-hidden="true">
-                    <span class="brand-mark">
-                        <img class="footer-partner-logo" src="{{ asset('images/logo tus.png') }}" alt="logo tus">
-                    </span>
-                </span>
-            </a>
+                </a>
+                <a class="footer-brand-card footer-brand-partner" href="https://surabaya.telkomuniversity.ac.id/"
+                    target="_blank" rel="noopener noreferrer" aria-label="Telkom University Surabaya">
+                    <img class="footer-partner-logo" src="{{ asset('images/logo-tus-landscape.png') }}"
+                        alt="Telkom University Surabaya" width="588" height="261">
+                </a>
+            </div>
             <p>{{ $footerContact?->address ?? 'Griya Taman Asri Blok FF 08-09, Tawangsari, Kec. Taman, Kabupaten Sidoarjo, Jawa Timur.' }}
             </p>
         </div>

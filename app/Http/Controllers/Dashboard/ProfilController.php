@@ -37,6 +37,8 @@ class ProfilController extends Controller
             'hero_description' => ['nullable', 'string', 'max:1000'],
             'intro_title' => ['nullable', 'string', 'max:255'],
             'intro_description' => ['nullable', 'string', 'max:2000'],
+            'vision' => ['nullable', 'string', 'max:2000'],
+            'mission' => ['nullable', 'string', 'max:5000'],
             'history_title' => ['nullable', 'string', 'max:255'],
             'history_content' => ['nullable', 'string', 'max:20000'],
         ], $this->validationMessages(), [
@@ -44,6 +46,8 @@ class ProfilController extends Controller
             'hero_description' => 'deskripsi halaman',
             'intro_title' => 'judul pengantar',
             'intro_description' => 'isi pengantar',
+            'vision' => 'visi masjid',
+            'mission' => 'misi masjid',
             'history_title' => 'judul sejarah',
             'history_content' => 'isi sejarah',
         ]);

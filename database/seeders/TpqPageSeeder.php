@@ -26,6 +26,12 @@ class TpqPageSeeder extends Seeder
             'hero_title' => "Tumbuh bersama Al-Qur'an sejak dini",
             'hero_description' => "TPQ Nurul Haqq hadir untuk membentuk generasi berkarakter Qur'ani: santri belajar membaca Al-Qur'an dengan tartil, belajar mengaji dan kitab, serta menanamkan dasar keimanan dan ketakwaan kepada Allah dan Rasul-Nya.",
             'summary' => "TPQ Nurul Haqq membentuk generasi berkarakter Qur'ani melalui pembelajaran Al-Qur'an metode Tartil, dari jenjang Tartil 1–6 hingga Marhalah Ula, Wustha, Akhir, dan Diniyah.",
+            'vision' => "Membentuk Generasi Berkarakter Qur'ani",
+            'mission' => implode("\n", [
+                "Mendidik santri agar bisa membaca Al-Qur'an dengan Tartil",
+                "Mengajarkan penulisan Al-Qur'an dengan baik dan benar",
+                'Menanamkan dasar-dasar keimanan dan ketakwaan kepada Allah dan Rasul-Nya',
+            ]),
             'info_description' => 'Mengaji rutin berlangsung setiap Senin–Jumat sesuai kelas dan jenjang masing-masing santri. Saat ini 115 santri aktif belajar bersama 11 ustadz dan ustadzah, dengan satu pengajar mendampingi sekitar 10–15 santri.',
             'info_age_range' => null,
             'info_fee' => null,

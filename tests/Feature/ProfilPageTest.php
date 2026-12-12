@@ -13,6 +13,8 @@ test('profil page shows content from the database', function () {
         'hero_description' => 'Deskripsi pembuka dari database',
         'intro_title' => 'Pengantar dari database',
         'intro_description' => 'Isi pengantar dari database',
+        'vision' => 'Visi masjid dari database',
+        'mission' => "1. Misi pertama masjid\n- Misi kedua masjid",
         'history_title' => 'Riwayat masjid',
         'history_content' => "Paragraf pertama.\n\nParagraf kedua.",
     ]);
@@ -27,6 +29,8 @@ test('profil page shows content from the database', function () {
         ->assertSee('Deskripsi pembuka dari database')
         ->assertSee('Pengantar dari database')
         ->assertSee('Isi pengantar dari database')
+        ->assertSee('Visi masjid dari database')
+        ->assertSeeInOrder(['Misi pertama masjid', 'Misi kedua masjid'])
         ->assertSee('Riwayat masjid')
         ->assertSee('<p>Paragraf pertama.</p>', false)
         ->assertSee('<p>Paragraf kedua.</p>', false)
@@ -59,6 +63,17 @@ test('profil page still renders when no content has been saved yet', function ()
         ->assertSee('Profil Masjid Nurul Haqq')
         ->assertSee('Sejarah masjid belum ditambahkan.')
         ->assertSee('Data kepengurusan belum ditambahkan.');
+});
+
+test('profil page hides vision and mission section when empty', function () {
+    AboutPage::factory()->create([
+        'vision' => null,
+        'mission' => null,
+    ]);
+
+    $this->get(route('profil'))
+        ->assertOk()
+        ->assertDontSee('Arah dan tujuan Masjid Nurul Haqq');
 });
 
 test('history content is escaped', function () {

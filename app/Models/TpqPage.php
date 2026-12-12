@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\HasSingleRow;
+use App\Models\Concerns\HasVisionMission;
 use App\Support\WhatsApp;
 use Database\Factories\TpqPageFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -11,7 +12,7 @@ use Illuminate\Database\Eloquent\Model;
 class TpqPage extends Model
 {
     /** @use HasFactory<TpqPageFactory> */
-    use HasFactory, HasSingleRow;
+    use HasFactory, HasSingleRow, HasVisionMission;
 
     /**
      * @var list<string>
@@ -20,6 +21,8 @@ class TpqPage extends Model
         'hero_title',
         'hero_description',
         'summary',
+        'vision',
+        'mission',
         'info_description',
         'info_age_range',
         'info_fee',

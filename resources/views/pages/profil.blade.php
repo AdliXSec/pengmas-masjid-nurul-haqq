@@ -7,6 +7,8 @@
     $historyParagraphs = filled($about?->history_content)
         ? preg_split('/\R{2,}/', trim($about->history_content))
         : [];
+    $missionItems = $about?->missionItems() ?? [];
+    $hasVisionMission = $about?->hasVisionMission() ?? false;
 @endphp
 
 @section('after-header')
@@ -40,8 +42,19 @@
         </div>
     </section>
 
+    <x-vision-mission
+        eyebrow="Visi & Misi"
+        title="Arah dan tujuan Masjid Nurul Haqq"
+        :vision="$about?->vision"
+        :missions="$missionItems"
+        :muted="true"
+        section-class="profile-page-section profile-page-vision-mission" />
+
     @if ($roles->isNotEmpty())
-        <section class="section section-muted profile-page-section profile-page-roles">
+        <section @class([
+            'section profile-page-section profile-page-roles',
+            'section-muted' => ! $hasVisionMission,
+        ])>
             <div class="site-container">
                 <div data-reveal><x-section-heading eyebrow="Bersama jamaah" title="Lebih dari tempat sholat" /></div>
                 <div class="card-grid card-grid-three" data-reveal-group>
@@ -62,7 +75,10 @@
     @endif
 
     @if ($facilities->isNotEmpty())
-        <section class="section profile-page-section profile-page-facilities">
+        <section @class([
+            'section profile-page-section profile-page-facilities',
+            'section-muted' => $hasVisionMission,
+        ])>
             <div class="site-container">
                 <div data-reveal><x-section-heading eyebrow="Fasilitas" title="Nyaman untuk beribadah" description="Sarana yang tersedia untuk kenyamanan ibadah jamaah." /></div>
                 <div class="facility-grid" data-reveal-group>
@@ -74,7 +90,10 @@
         </section>
     @endif
 
-    <section class="section section-muted profile-page-section profile-page-history">
+    <section @class([
+        'section profile-page-section profile-page-history',
+        'section-muted' => ! $hasVisionMission,
+    ])>
         <div class="site-container">
             <div data-reveal><x-section-heading eyebrow="Sejarah & kepengurusan" title="Mengenal perjalanan masjid" /></div>
             @php($profilContact = $siteContact->setting())

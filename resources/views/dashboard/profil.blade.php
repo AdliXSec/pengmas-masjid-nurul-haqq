@@ -10,6 +10,7 @@
 
     $sections = [
         'teks' => 'Teks halaman',
+        'visi-misi' => 'Visi & Misi',
         'statistik' => 'Statistik',
         'peran' => 'Peran masjid',
         'fasilitas' => 'Fasilitas',
@@ -58,7 +59,7 @@
         <section id="teks" class="dash-panel" aria-labelledby="teks-title">
             <header class="dash-panel-header">
                 <h2 id="teks-title">Teks halaman</h2>
-                <p>Judul pembuka, pengantar, dan sejarah masjid.</p>
+                <p>Judul pembuka, pengantar, visi &amp; misi, dan sejarah masjid.</p>
             </header>
 
             <form method="POST" action="{{ route('dashboard.profil.update') }}" class="dash-form">
@@ -75,6 +76,16 @@
                     <legend>Pengantar</legend>
                     <x-dashboard.field bag="about" name="intro_title" label="Judul pengantar" :value="$about?->intro_title" />
                     <x-dashboard.field bag="about" name="intro_description" label="Isi pengantar" type="textarea" rows="3" :value="$about?->intro_description" />
+                </fieldset>
+
+                <fieldset id="visi-misi" class="dash-fieldset">
+                    <legend>Visi &amp; Misi Masjid</legend>
+                    <x-dashboard.field bag="about" name="vision" label="Visi masjid" type="textarea" rows="3" :value="$about?->vision"
+                        placeholder="Contoh: Menjadi pusat ibadah, pendidikan, dan pemberdayaan umat..."
+                        hint="Tulis cita-cita utama masjid. Kosongkan jika belum ingin ditampilkan." />
+                    <x-dashboard.field bag="about" name="mission" label="Misi masjid" type="textarea" rows="6" :value="$about?->mission"
+                        placeholder="Tulis 1 poin misi di setiap baris&#10;Contoh:&#10;Menyelenggarakan sholat berjamaah dengan tertib&#10;Mengembangkan kajian dan pendidikan Al-Qur'an"
+                        hint="Tulis 1 poin misi per baris (tekan Enter untuk poin baru). Nomor urut 1, 2, 3 akan muncul otomatis di halaman." />
                 </fieldset>
 
                 <fieldset class="dash-fieldset">

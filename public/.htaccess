@@ -5,6 +5,10 @@
 
     RewriteEngine On
 
+    # Blokir akses langsung ke berkas tersembunyi seperti .env atau state FTP (kecuali .well-known untuk SSL)
+    RewriteCond %{REQUEST_URI} !^/\.well-known/
+    RewriteRule (^|/)\.(?!well-known/) - [F,L]
+
     # Alihkan www.domain ke domain utama (satu alamat untuk mesin pencari)
     RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
     RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]

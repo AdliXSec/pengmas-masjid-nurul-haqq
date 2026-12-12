@@ -49,6 +49,8 @@ test('tpq information can be saved and blank details are stored as empty', funct
     $this->actingAs($this->user)
         ->put(route('dashboard.tpq.update'), [
             'hero_title' => 'Tumbuh bersama Al-Qur\'an',
+            'vision' => 'Membentuk generasi Qur\'ani',
+            'mission' => "1. Belajar membaca Al-Qur'an\n2. Membina akhlak mulia",
             'info_age_range' => '',
             'info_fee' => '',
             'registration_phone' => '0812-3956-7390',
@@ -60,6 +62,8 @@ test('tpq information can be saved and blank details are stored as empty', funct
     $tpq = TpqPage::current();
 
     expect($tpq->hero_title)->toBe('Tumbuh bersama Al-Qur\'an')
+        ->and($tpq->vision)->toBe('Membentuk generasi Qur\'ani')
+        ->and($tpq->missionItems())->toBe(["Belajar membaca Al-Qur'an", 'Membina akhlak mulia'])
         ->and($tpq->info_age_range)->toBeNull()
         ->and($tpq->info_fee)->toBeNull()
         ->and($tpq->registration_form_url)->toBeNull();

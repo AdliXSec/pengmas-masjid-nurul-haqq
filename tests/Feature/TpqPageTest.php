@@ -17,6 +17,8 @@ test('tpq page shows content from the database', function () {
         'hero_title' => 'Judul TPQ dari database',
         'hero_description' => 'Deskripsi TPQ dari database',
         'summary' => 'Ringkasan metode Tartil',
+        'vision' => 'Membentuk generasi Qurani dari database',
+        'mission' => "1. Membaca Al-Quran dengan tartil\n2. Menanamkan akhlak mulia",
         'info_description' => '115 santri aktif bersama 11 pengajar',
         'registration_title' => 'Daftarkan anak Anda',
         'registration_description' => 'Lampirkan fotokopi KK dan akta kelahiran',
@@ -42,6 +44,8 @@ test('tpq page shows content from the database', function () {
         ->assertSee('Judul TPQ dari database')
         ->assertSee('Deskripsi TPQ dari database')
         ->assertDontSee('Ringkasan metode Tartil')
+        ->assertSee('Membentuk generasi Qurani dari database')
+        ->assertSeeInOrder(['Membaca Al-Quran dengan tartil', 'Menanamkan akhlak mulia'])
         ->assertSee('115 santri aktif bersama 11 pengajar')
         ->assertSee('<dt>Jadwal</dt>', false)
         ->assertSeeInOrder(['Kelas Sore', 'Senin–Jumat · 15.30–17.00 WIB', 'Kelas Malam', 'Senin–Jumat · 18.00–19.00 WIB'])
@@ -51,6 +55,17 @@ test('tpq page shows content from the database', function () {
         ->assertSee(ProfileIcon::Check->glyph())
         ->assertSee('Apa syarat pendaftaran?')
         ->assertSee('href="https://wa.me/6281239567390"', false);
+});
+
+test('tpq page hides vision and mission section when empty', function () {
+    TpqPage::factory()->create([
+        'vision' => null,
+        'mission' => null,
+    ]);
+
+    $this->get(route('tpq'))
+        ->assertOk()
+        ->assertDontSee('Arah pembinaan santri TPQ Nurul Haqq');
 });
 
 test('tpq page hides details that have not been filled in', function () {

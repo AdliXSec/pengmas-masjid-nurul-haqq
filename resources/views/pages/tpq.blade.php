@@ -9,6 +9,7 @@
         $registrationUrl = $tpq?->registrationUrl();
         $whatsappUrl = $tpq?->whatsappUrl();
         $hasDetails = filled($tpq?->info_age_range) || $schedules->isNotEmpty() || filled($tpq?->info_fee);
+        $missionItems = $tpq?->missionItems() ?? [];
     @endphp
 
 @section('after-header')
@@ -17,6 +18,13 @@
 
 @section('content')
     <x-page-hero eyebrow="Program TPQ" :title="$tpq?->hero_title ?? 'Program TPQ'" :description="$tpq?->hero_description" :action-url="$registrationUrl" action-label="Daftar TPQ" />
+
+    <x-vision-mission
+        eyebrow="Visi & Misi TPQ"
+        title="Arah pembinaan santri TPQ Nurul Haqq"
+        :vision="$tpq?->vision"
+        :missions="$missionItems"
+        :muted="true" />
 
     @if ($pillars->isNotEmpty())
         <section class="section">
