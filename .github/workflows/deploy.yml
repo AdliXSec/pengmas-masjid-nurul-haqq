@@ -75,3 +75,14 @@ jobs:
             hot
             .well-known/**
             cgi-bin/**
+
+      - name: Jalankan migrate & bersihkan cache (via Deploy Webhook)
+        if: ${{ secrets.DEPLOY_TOKEN != '' && vars.APP_URL != '' }}
+        env:
+          APP_URL: ${{ vars.APP_URL }}
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+        run: |
+          curl -fsSL -X POST "${APP_URL%/}/_deploy-hook" \
+            -H "Accept: application/json" \
+            -H "X-Deploy-Token: ${DEPLOY_TOKEN}"
+          echo ""

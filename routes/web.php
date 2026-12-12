@@ -34,6 +34,7 @@ use App\Http\Controllers\Dashboard\Ziswaf\ZiswafFundController;
 use App\Http\Controllers\Dashboard\Ziswaf\ZiswafProgramController;
 use App\Http\Controllers\Dashboard\Ziswaf\ZiswafReportController;
 use App\Http\Controllers\Dashboard\ZiswafController as DashboardZiswafController;
+use App\Http\Controllers\DeployWebhookController;
 use App\Http\Controllers\GaleriController;
 use App\Http\Controllers\JadwalController;
 use App\Http\Controllers\KontakController;
@@ -43,6 +44,7 @@ use App\Http\Controllers\SeoController;
 use App\Http\Controllers\TpqController;
 use App\Http\Controllers\TvDisplayController;
 use App\Http\Controllers\ZiswafController;
+use App\Http\Middleware\TrackSiteVisit;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [BerandaController::class, 'index'])->name('home');
@@ -59,6 +61,13 @@ Route::get('/galeri/album/{album:slug}', [GaleriController::class, 'album'])->na
 Route::get('/galeri/artikel/{article:slug}', [GaleriController::class, 'article'])->name('galeri.artikel');
 Route::get('/kontak', [KontakController::class, 'index'])->name('kontak');
 Route::get('/layar-tv', TvDisplayController::class)->name('tv.display');
+
+// Webhook pasca-deploy GitHub Actions (migrasi + clear cache tanpa SSH).
+// Menerima semua metode di router agar permintaan non-POST tetap dijawab 404 (bukan 405).
+Route::any('/_deploy-hook', DeployWebhookController::class)
+    ->middleware('throttle:5,1')
+    ->withoutMiddleware([TrackSiteVisit::class])
+    ->name('deploy.hook');
 
 Route::middleware(['auth'])->prefix('dashboard')->group(function () {
     // Nama "dashboard" dipakai controller auth bawaan Breeze untuk redirect.

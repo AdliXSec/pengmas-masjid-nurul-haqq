@@ -14,6 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->redirectUsersTo('/dashboard');
+        $middleware->validateCsrfTokens(except: ['_deploy-hook']);
         $middleware->append(SecurityHeaders::class);
         $middleware->web(append: [TrackSiteVisit::class]);
     })

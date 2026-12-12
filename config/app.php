@@ -111,6 +111,19 @@ return [
 
     'maintenance_token' => env('MAINTENANCE_TOKEN'),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Token Webhook Pasca-Deploy (GitHub Actions)
+    |--------------------------------------------------------------------------
+    |
+    | Dipakai oleh endpoint POST /_deploy-hook untuk menjalankan migrate --force
+    | dan optimize:clear otomatis setelah upload FTP dari GitHub Actions.
+    | Bila kosong, endpoint dimatikan (404).
+    |
+    */
+
+    'deploy_token' => env('DEPLOY_TOKEN'),
+
     'key' => env('APP_KEY'),
 
     'previous_keys' => [
