@@ -66,4 +66,13 @@ class PublicPagesTest extends TestCase
                 ->assertSee(route('kontak'), false);
         }
     }
+
+    public function test_unknown_url_renders_custom_404_page(): void
+    {
+        $this->get('/halaman-yang-tidak-tersedia')
+            ->assertNotFound()
+            ->assertSee('Halaman tidak ditemukan')
+            ->assertSee('Kembali ke Beranda')
+            ->assertSee('<meta name="robots" content="noindex, nofollow">', false);
+    }
 }
