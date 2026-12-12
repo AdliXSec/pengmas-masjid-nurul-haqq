@@ -7,7 +7,7 @@ on:
 
 concurrency:
   group: deploy-production
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -36,8 +36,9 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           security: loose
+          timeout: 60000
           local-dir: ./
-          server-dir: ./nurulhaqq/
+          server-dir: /nurulhaqq/
           state-name: .ftp-sync-app.json
           exclude: |
             **/.git*
@@ -63,11 +64,12 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           security: loose
+          timeout: 60000
           local-dir: ./public/
-          server-dir: ./public_html/
+          server-dir: /public_html/
           state-name: .ftp-sync-public.json
           exclude: |
-            index.php
+            index.html
             storage
             storage/**
             hot
