@@ -25,7 +25,7 @@ test('a published agenda can be downloaded as an all-day calendar event', functi
         ->toEndWith("END:VCALENDAR\r\n")
         ->toContain("DTSTART;VALUE=DATE:20261120\r\n")
         ->toContain("DTEND;VALUE=DATE:20261121\r\n")
-        ->toContain('SUMMARY:Sholat Jumat — Ust. Achmad Muaidi Jakfar')
+        ->toContain('SUMMARY:Sholat Jumat - Ust. Achmad Muaidi Jakfar')
         ->toContain("LOCATION:Masjid Nurul Haqq\r\n")
         ->toContain('DESCRIPTION:Waktu Dzuhur\nKhotib / pengisi: Ust. Achmad Muaidi Jakfar');
 });

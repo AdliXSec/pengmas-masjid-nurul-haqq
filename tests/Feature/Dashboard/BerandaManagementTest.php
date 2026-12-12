@@ -46,7 +46,9 @@ test('the beranda management page shows the hero form and where other sections a
         ->assertSee('href="'.route('dashboard.profil').'"', false)
         ->assertSee('href="'.route('dashboard.jadwal').'"', false)
         ->assertSee('href="'.route('dashboard.tpq').'"', false)
-        ->assertSee('Menyusul');
+        ->assertSee('href="'.route('dashboard.ziswaf').'"', false)
+        ->assertSee('href="'.route('dashboard.galeri').'"', false)
+        ->assertSee('href="'.route('dashboard.kontak').'"', false);
 });
 
 test('hero text can be saved and the title is required', function () {

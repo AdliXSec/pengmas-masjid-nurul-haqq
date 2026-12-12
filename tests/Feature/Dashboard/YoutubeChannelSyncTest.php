@@ -153,7 +153,7 @@ XML;
 
     Http::fake([
         'https://www.youtube.com/@MasjidNurulHaqq' => Http::response(
-            '<html><head><meta property="og:title" content="Masjid Nurul Haqq RSS"></head><body>"externalId":"UC1234567890abcdefghij"</body></html>'
+            '<html><head><meta property="og:title" content="Masjid Nurul Haqq RSS"></head><body>"externalId":"UC1234567890abcdefghijkl"</body></html>'
         ),
         'https://www.youtube.com/feeds/videos.xml*' => Http::response($rssXml, 200, ['Content-Type' => 'application/xml']),
     ]);
@@ -167,7 +167,8 @@ XML;
             'auto_sync' => '1',
             'sync_now' => '1',
         ])
-        ->assertRedirect(route('dashboard.galeri').'#video');
+        ->assertRedirect(route('dashboard.galeri').'#video')
+        ->assertSessionHasNoErrors();
 
     expect(GalleryVideo::query()->count())->toBe(1);
 

@@ -69,7 +69,7 @@ test('jadwal page shows live prayer times and marks the next prayer', function (
         ->assertSee('KAB. SIDOARJO dan sekitarnya')
         ->assertSee('03:44')
         ->assertSee('18:39')
-        ->assertSee('prayer-time is-next', false)
+        ->assertSee('Sholat berikutnya: Dzuhur pukul 11:16')
         ->assertSee('aria-current="time"', false);
 });
 

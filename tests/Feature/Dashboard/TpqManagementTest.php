@@ -215,7 +215,7 @@ test('the seeder loads real tpq data without invented age or fee', function () {
     expect($tpq->info_age_range)->toBeNull()
         ->and($tpq->info_fee)->toBeNull()
         ->and($tpq->info_description)->toContain('115 santri aktif')
-        ->and($tpq->whatsappUrl())->toBe('https://wa.me/6281239567390')
+        ->and($tpq->whatsappUrl())->toBe('https://wa.me/6281331465596')
         ->and($schedules)->toHaveCount(2)
         ->and($schedules[0]->name)->toBe('Kelas Sore')
         ->and($schedules[0]->days)->toBe('Senin–Jumat')

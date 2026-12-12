@@ -33,7 +33,8 @@ test('the jadwal management page lists content and splits past agendas', functio
         ->assertSee('href="'.route('dashboard.jadwal').'"', false)
         ->assertSee('Rutin tersimpan')
         ->assertSee('Kitab tersimpan')
-        ->assertSee('Akan datang (1)')
+        ->assertSee('Agenda yang akan datang')
+        ->assertSee('1 agenda')
         ->assertSee('Agenda yang sudah lewat (1)')
         ->assertSeeInOrder(['Agenda mendatang', 'Agenda yang sudah lewat', 'Agenda lampau']);
 });
