@@ -7,7 +7,7 @@ on:
 
 concurrency:
   group: deploy-production
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   deploy:
@@ -16,15 +16,6 @@ jobs:
     steps:
       - name: Checkout kode
         uses: actions/checkout@v4
-
-      - name: Siapkan PHP 8.3 & Composer
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: '8.3'
-          coverage: none
-
-      - name: Install dependency PHP (production)
-        run: composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction
 
       - name: Siapkan Node.js 22
         uses: actions/setup-node@v4
@@ -54,6 +45,7 @@ jobs:
             .github/**
             .env
             .env.*
+            vendor/**
             node_modules/**
             public/**
             storage/**
