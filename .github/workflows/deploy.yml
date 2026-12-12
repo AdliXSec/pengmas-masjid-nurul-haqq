@@ -26,10 +26,10 @@ jobs:
       - name: Checkout kode
         uses: actions/checkout@v4
 
-      - name: Siapkan PHP 8.3
+      - name: Siapkan PHP 8.4
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.3'
+          php-version: '8.4'
           coverage: none
 
       - name: Cache dependency Composer
@@ -59,10 +59,10 @@ jobs:
           name: vite-build
           path: public/build
 
-      - name: Siapkan PHP 8.3 & SQLite
+      - name: Siapkan PHP 8.4 & SQLite
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.3'
+          php-version: '8.4'
           extensions: pdo_sqlite, sqlite3, mbstring, xml, curl, gd
           coverage: none
 
@@ -91,10 +91,10 @@ jobs:
       - name: Checkout kode
         uses: actions/checkout@v4
 
-      - name: Siapkan PHP 8.3
+      - name: Siapkan PHP 8.4
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.3'
+          php-version: '8.4'
           coverage: none
 
       - name: Audit keamanan paket PHP (Composer)
