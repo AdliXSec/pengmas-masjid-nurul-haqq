@@ -1388,6 +1388,7 @@
         position: absolute;
         right: 10px;
         bottom: 10px;
+        z-index: 2;
         padding: 4px 9px;
         border-radius: 7px;
         background: rgb(23 35 30 / 85%);
@@ -1414,10 +1415,10 @@
     }
     .video-thumb {
         position: relative;
-        display: grid;
+        display: block;
+        width: 100%;
         aspect-ratio: 16 / 9;
         overflow: hidden;
-        place-items: center;
         background: #17231e;
     }
     .video-thumb img {
@@ -1425,7 +1426,11 @@
         inset: 0;
     }
     .video-play {
-        position: relative;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        z-index: 2;
+        transform: translate(-50%, -50%);
         display: grid;
         width: 46px;
         height: 46px;
@@ -2409,7 +2414,7 @@
             background-color 180ms var(--ease-snappy);
     }
     .video-card:hover .video-play {
-        transform: scale(1.08);
+        transform: translate(-50%, -50%) scale(1.08);
         background: #fff;
     }
     .contact-arrow,
