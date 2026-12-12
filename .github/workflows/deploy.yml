@@ -78,11 +78,11 @@ jobs:
 
       - name: Jalankan migrate & bersihkan cache (via Deploy Webhook)
         env:
-          APP_URL: ${{ vars.APP_URL }}
+          APP_URL: ${{ vars.APP_URL || secrets.APP_URL }}
           DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
         run: |
           if [ -z "$APP_URL" ] || [ -z "$DEPLOY_TOKEN" ]; then
-            echo "Lewati webhook: vars.APP_URL atau secrets.DEPLOY_TOKEN belum diatur."
+            echo "Lewati webhook: APP_URL atau DEPLOY_TOKEN belum diatur di GitHub Secrets/Variables."
             exit 0
           fi
           curl -fsSL -X POST "${APP_URL%/}/_deploy-hook" \
