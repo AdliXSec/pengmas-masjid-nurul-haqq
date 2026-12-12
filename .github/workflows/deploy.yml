@@ -1,18 +1,119 @@
-name: Deploy ke Hostinger (FTP)
+name: CI/CD Pipeline Masjid Nurul Haqq
 
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
+# Batalkan run lama khusus di Pull Request; jangan batalkan deployment produksi yang sedang berjalan.
 concurrency:
-  group: deploy-production
-  cancel-in-progress: false
+  group: ci-cd-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
 
 jobs:
-  deploy:
+  # ==========================================================================
+  # STAGE 1 — CONTINUOUS INTEGRATION (Jalan paralel di setiap Push & PR)
+  # ==========================================================================
+  lint:
+    name: 1a. Code Style (Laravel Pint)
     runs-on: ubuntu-latest
+    steps:
+      - name: Checkout kode
+        uses: actions/checkout@v4
 
+      - name: Siapkan PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+
+      - name: Cache dependency Composer
+        uses: actions/cache@v4
+        with:
+          path: ~/.composer/cache
+          key: composer-${{ runner.os }}-${{ hashFiles('composer.lock') }}
+          restore-keys: composer-${{ runner.os }}-
+
+      - name: Install dependency Composer
+        run: composer install --prefer-dist --no-interaction --no-progress
+
+      - name: Periksa kerapian kode (Pint)
+        run: ./vendor/bin/pint --test
+
+  test:
+    name: 1d. Automated Tests (Pest)
+    runs-on: ubuntu-latest
+    needs: [build]
+    steps:
+      - name: Checkout kode
+        uses: actions/checkout@v4
+
+      - name: Unduh artifact build Vite (manifest aset)
+        uses: actions/download-artifact@v4
+        with:
+          name: vite-build
+          path: public/build
+
+      - name: Siapkan PHP 8.3 & SQLite
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_sqlite, sqlite3, mbstring, xml, curl, gd
+          coverage: none
+
+      - name: Cache dependency Composer
+        uses: actions/cache@v4
+        with:
+          path: ~/.composer/cache
+          key: composer-${{ runner.os }}-${{ hashFiles('composer.lock') }}
+          restore-keys: composer-${{ runner.os }}-
+
+      - name: Install dependency Composer
+        run: composer install --prefer-dist --no-interaction --no-progress
+
+      - name: Siapkan konfigurasi uji
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      - name: Jalankan seluruh test suite (Pest)
+        run: php artisan test --compact
+
+  security:
+    name: 1c. Security Audit (Dependency)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout kode
+        uses: actions/checkout@v4
+
+      - name: Siapkan PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+
+      - name: Audit keamanan paket PHP (Composer)
+        continue-on-error: true
+        run: composer audit --locked
+
+      - name: Siapkan Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Audit keamanan paket produksi JS (npm)
+        continue-on-error: true
+        run: npm audit --omit=dev --audit-level=high
+
+  build:
+    name: 1b. Build Frontend (Vite)
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout kode
         uses: actions/checkout@v4
@@ -23,10 +124,37 @@ jobs:
           node-version: '22'
           cache: 'npm'
 
-      - name: Build aset Vite (CSS & JS)
+      - name: Build aset produksi Vite (CSS & JS)
         run: |
           npm ci
           npm run build
+
+      - name: Simpan artifact hasil build
+        uses: actions/upload-artifact@v4
+        with:
+          name: vite-build
+          path: public/build
+          if-no-files-found: error
+          retention-days: 1
+
+  # ==========================================================================
+  # STAGE 2 — CONTINUOUS DEPLOYMENT (Khusus main, wajib lulus Stage 1)
+  # ==========================================================================
+  deploy:
+    name: 2. Deploy ke Hostinger (Production)
+    runs-on: ubuntu-latest
+    needs: [lint, test, build]
+    if: ${{ github.event_name != 'pull_request' }}
+    environment: production
+    steps:
+      - name: Checkout kode
+        uses: actions/checkout@v4
+
+      - name: Unduh artifact build Vite dari Stage 1
+        uses: actions/download-artifact@v4
+        with:
+          name: vite-build
+          path: public/build
 
       - name: Upload inti Laravel ke folder nurulhaqq/
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
@@ -89,3 +217,68 @@ jobs:
             -H "Accept: application/json" \
             -H "X-Deploy-Token: ${DEPLOY_TOKEN}"
           echo ""
+
+  # ==========================================================================
+  # STAGE 3 — POST-DEPLOY VERIFICATION (Smoke Test Otomatis ke Live)
+  # ==========================================================================
+  verify:
+    name: 3. Post-Deploy Smoke Test (Live)
+    runs-on: ubuntu-latest
+    needs: [deploy]
+    if: ${{ github.event_name != 'pull_request' }}
+    steps:
+      - name: Verifikasi halaman publik, 404, dan proteksi file sensitif
+        env:
+          APP_URL: ${{ vars.APP_URL || secrets.APP_URL }}
+        run: |
+          if [ -z "$APP_URL" ]; then
+            echo "Lewati smoke test: APP_URL belum diatur."
+            exit 0
+          fi
+
+          BASE="${APP_URL%/}"
+          FAILED=0
+
+          check_status() {
+            local path="$1"
+            local expected="$2"
+            local code
+            code=$(curl -sS -o /tmp/smoke_body.txt -w "%{http_code}" -L "${BASE}${path}")
+            if [ "$code" = "$expected" ]; then
+              echo "[PASS] ${path} -> HTTP ${code}"
+            else
+              echo "[FAIL] ${path} -> HTTP ${code} (harus ${expected})"
+              FAILED=1
+            fi
+          }
+
+          echo "=== Cek halaman publik (HTTP 200) ==="
+          for p in "/" "/profil" "/jadwal-kegiatan" "/program-tpq" "/ziswaf" "/galeri" "/kontak" "/login" "/robots.txt" "/sitemap.xml"; do
+            check_status "$p" "200"
+          done
+
+          echo "=== Cek bebas bocoran error debug di Beranda ==="
+          HOME_BODY=$(curl -sS -L "${BASE}/")
+          if echo "$HOME_BODY" | grep -qE "SQLSTATE\[|Stack trace:|Whoops, looks like something went wrong"; then
+            echo "[FAIL] Ditemukan indikasi pesan error debug di Beranda!"
+            FAILED=1
+          else
+            echo "[PASS] Beranda bersih dari pesan error debug"
+          fi
+
+          echo "=== Cek halaman custom 404 & stealth webhook ==="
+          check_status "/halaman-tidak-ditemukan-ci-check" "404"
+          check_status "/_deploy-hook" "404"
+
+          echo "=== Cek file sensitif wajib tertutup (403/404) ==="
+          for secret_path in "/.env" "/.ftp-sync-public.json" "/.git/HEAD"; do
+            code=$(curl -sS -o /dev/null -w "%{http_code}" "${BASE}${secret_path}")
+            if [ "$code" = "403" ] || [ "$code" = "404" ]; then
+              echo "[PASS] ${secret_path} tertutup (HTTP ${code})"
+            else
+              echo "[FAIL] ${secret_path} terekspos (HTTP ${code})!"
+              FAILED=1
+            fi
+          done
+
+          exit "$FAILED"

@@ -92,10 +92,10 @@
                     <strong class="tabular-nums">{{ $tpq->registration_phone }}</strong>
                 @endif
                 @if ($registrationUrl)
-                    <a class="button button-gold button-full" target="__blank" href="{{ $registrationUrl }}">Daftar TPQ</a>
+                    <a class="button button-gold button-full" target="_blank" rel="noopener noreferrer" href="{{ $registrationUrl }}">Daftar TPQ</a>
                 @endif
                 @if ($whatsappUrl)
-                    <a class="button button-outline-light button-full" target="__blank" href="{{ $whatsappUrl }}">Tanya
+                    <a class="button button-outline-light button-full" target="_blank" rel="noopener noreferrer" href="{{ $whatsappUrl }}">Tanya
                         via WhatsApp</a>
                 @endif
             </aside>

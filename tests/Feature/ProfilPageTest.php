@@ -36,7 +36,7 @@ test('profil page shows content from the database', function () {
         ->assertSee('<p>Paragraf kedua.</p>', false)
         ->assertSee('999 m²')
         ->assertSee('Luas uji')
-        ->assertSee(ProfileIcon::Area->glyph())
+        ->assertSee(ProfileIcon::Area->fontAwesomeClass())
         ->assertSee('Peran uji')
         ->assertSee('Fasilitas tampil')
         ->assertSee('Pengurus Uji')

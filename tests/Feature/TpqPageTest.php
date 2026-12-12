@@ -96,7 +96,8 @@ test('the register button prefers the online form when one is set', function () 
 
     $this->get(route('tpq'))
         ->assertOk()
-        ->assertSee('<a class="button button-gold button-full" href="https://forms.example.test/tpq">Daftar TPQ</a>', false)
+        ->assertSee('href="https://forms.example.test/tpq"', false)
+        ->assertSee('Daftar TPQ')
         ->assertSee('href="https://wa.me/6281239567390"', false);
 });
 
